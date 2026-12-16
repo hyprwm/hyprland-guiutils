@@ -4,20 +4,17 @@
 #include <hyprutils/memory/SharedPtr.hpp>
 using namespace Hyprutils::Memory;
 
-using namespace I18n;
-using namespace Hyprutils::I18n;
-
 static SP<Hyprutils::I18n::CI18nEngine> huEngine;
 static std::string                      localeStr;
 
 //
-SP<I18n::CI18nEngine> I18n::i18nEngine() {
-    static SP<I18n::CI18nEngine> engine = makeShared<I18n::CI18nEngine>();
+SP<DonateScreen::I18n::CI18nEngine> DonateScreen::I18n::i18nEngine() {
+    static SP<DonateScreen::I18n::CI18nEngine> engine = makeShared<DonateScreen::I18n::CI18nEngine>();
     return engine;
 }
 
 // prevents CI18nEngine constructor from being bloated by std::string allocations/deallocations
-[[gnu::noinline]] static void registerEntry(const char* locale, eI18nKeys key, const char* translation) {
+[[gnu::noinline]] static void registerEntry(const char* locale, DonateScreen::I18n::eI18nKeys key, const char* translation) {
     huEngine->registerEntry(locale, key, translation);
 }
 
@@ -27,7 +24,7 @@ SP<I18n::CI18nEngine> I18n::i18nEngine() {
 }
 */
 
-I18n::CI18nEngine::CI18nEngine() {
+DonateScreen::I18n::CI18nEngine::CI18nEngine() {
     huEngine = makeShared<Hyprutils::I18n::CI18nEngine>();
     huEngine->setFallbackLocale("en_US");
     localeStr = huEngine->getSystemLocale().locale();
@@ -85,6 +82,6 @@ Puoi fare una singola donazione oppure supportarci mensilmente.
     registerEntry("it_IT", TXT_KEY_DONATE_NOTHANKS, "No grazie");
 }
 
-std::string I18n::CI18nEngine::localize(eI18nKeys key, const Hyprutils::I18n::translationVarMap& vars) {
+std::string DonateScreen::I18n::CI18nEngine::localize(eI18nKeys key, const Hyprutils::I18n::translationVarMap& vars) {
     return huEngine->localizeEntry(localeStr, key, vars);
 }

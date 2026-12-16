@@ -65,8 +65,47 @@ pkg_check_modules(
   xkbcommon
   libdrm)
 
-add_subdirectory(utils/dialog)
-add_subdirectory(utils/donate-screen)
-add_subdirectory(utils/update-screen)
-add_subdirectory(utils/welcome)
-add_subdirectory(utils/run)
+option(GUIUTILS_MULTICALL "Build a single executable with symlinks for all tools" OFF)
+include(GNUInstallDirs)
+
+string(REPLACE "\"" " " GIT_COMMIT_MESSAGE_ESCAPED "${GIT_COMMIT_MESSAGE}")
+
+function(add_guiutil name entry)
+  add_library(${name}-impl OBJECT ${ARGN})
+  target_link_libraries(${name}-impl PUBLIC PkgConfig::deps Threads::Threads)
+
+  target_compile_definitions(${name}-impl PRIVATE
+    GIT_COMMIT_HASH="${GIT_COMMIT_HASH}"
+    GIT_BRANCH="${GIT_BRANCH}"
+    GIT_COMMIT_MESSAGE="${GIT_COMMIT_MESSAGE_ESCAPED}"
+    GIT_DIRTY="${GIT_DIRTY}")
+
+  if(NOT GUIUTILS_MULTICALL)
+    add_executable(${name} ${CMAKE_SOURCE_DIR}/utils/main.cpp)
+    target_compile_definitions(${name} PRIVATE GUIUTILS_ENTRY=${entry})
+    target_link_libraries(${name} PRIVATE ${name}-impl)
+    install(TARGETS ${name} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+  endif()
+endfunction()
+
+set(GUIUTILS_TOOLS dialog donate-screen update-screen welcome run)
+foreach(tool IN LISTS GUIUTILS_TOOLS)
+  add_subdirectory(utils/${tool})
+endforeach()
+
+if(GUIUTILS_MULTICALL)
+  add_executable(hyprland-guiutils utils/multicall.cpp)
+  install(TARGETS hyprland-guiutils RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+  foreach(tool IN LISTS GUIUTILS_TOOLS)
+    target_link_libraries(hyprland-guiutils PRIVATE hyprland-${tool}-impl)
+    # Run on every build so missing symlinks are restored without relinking.
+    add_custom_target(hyprland-${tool} ALL
+      COMMAND ${CMAKE_COMMAND} -E create_symlink $<TARGET_FILE_NAME:hyprland-guiutils> hyprland-${tool}
+      WORKING_DIRECTORY $<TARGET_FILE_DIR:hyprland-guiutils>
+      DEPENDS hyprland-guiutils
+      VERBATIM)
+    install(FILES $<TARGET_FILE_DIR:hyprland-guiutils>/hyprland-${tool}
+      DESTINATION ${CMAKE_INSTALL_BINDIR})
+  endforeach()
+endif()

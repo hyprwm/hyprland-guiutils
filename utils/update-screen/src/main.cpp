@@ -1,3 +1,5 @@
+#include "utils/EntryPoints.hpp"
+
 #include <hyprtoolkit/core/Backend.hpp>
 #include <hyprtoolkit/window/Window.hpp>
 #include <hyprtoolkit/element/Rectangle.hpp>
@@ -23,6 +25,8 @@ using namespace Hyprutils::String;
 using namespace Hyprutils::OS;
 using namespace Hyprtoolkit;
 
+namespace I18n = UpdateScreen::I18n;
+
 #define SP CSharedPointer
 #define WP CWeakPointer
 #define UP CUniquePointer
@@ -30,7 +34,7 @@ using namespace Hyprtoolkit;
 static SP<IBackend>       backend;
 static SP<CButtonElement> donateButton, openNewsButton;
 
-int                       main(int argc, char** argv, char** envp) {
+int                       hyprlandUpdateScreenMain(int argc, char** argv, char** envp) {
     std::string              versionStr = "";
     std::vector<std::string> buttonsStrs;
 

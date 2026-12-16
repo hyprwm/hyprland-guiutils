@@ -1,3 +1,5 @@
+#include "utils/EntryPoints.hpp"
+
 #include <hyprtoolkit/core/Backend.hpp>
 #include <hyprtoolkit/window/Window.hpp>
 #include <hyprtoolkit/element/Rectangle.hpp>
@@ -29,7 +31,7 @@ static SP<IBackend> backend;
 static SP<IWindow>  window;
 
 //
-int main(int argc, char** argv, char** envp) {
+int hyprlandDialogMain(int argc, char** argv, char** envp) {
     std::string              appTitle = "", titleStr = "", textStr = "";
     std::vector<std::string> buttonsStrs;
 

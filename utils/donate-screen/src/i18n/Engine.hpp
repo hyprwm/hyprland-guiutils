@@ -9,7 +9,7 @@
 template <typename T>
 using SP = Hyprutils::Memory::CSharedPointer<T>;
 
-namespace I18n {
+namespace DonateScreen::I18n {
 
     enum eI18nKeys : uint8_t {
         TXT_KEY_DONATE_TITLE = 0,
