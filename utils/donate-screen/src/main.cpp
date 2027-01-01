@@ -1,3 +1,5 @@
+#include "utils/EntryPoints.hpp"
+
 #include <hyprtoolkit/core/Backend.hpp>
 #include <hyprtoolkit/window/Window.hpp>
 #include <hyprtoolkit/element/Rectangle.hpp>
@@ -23,6 +25,8 @@ using namespace Hyprutils::String;
 using namespace Hyprutils::OS;
 using namespace Hyprtoolkit;
 
+namespace I18n = DonateScreen::I18n;
+
 #define SP CSharedPointer
 #define WP CWeakPointer
 #define UP CUniquePointer
@@ -31,7 +35,7 @@ static SP<IBackend>       backend;
 static SP<CButtonElement> donateButton;
 
 //
-int main(int argc, char** argv, char** envp) {
+int hyprlandDonateScreenMain(int argc, char** argv, char** envp) {
     setenv("HT_QUIET", "1", true);
     backend = IBackend::create();
 

@@ -9,7 +9,7 @@
 template <typename T>
 using SP = Hyprutils::Memory::CSharedPointer<T>;
 
-namespace I18n {
+namespace UpdateScreen::I18n {
 
     enum eI18nKeys : uint8_t {
         TXT_KEY_UPDATE_TITLE = 0,

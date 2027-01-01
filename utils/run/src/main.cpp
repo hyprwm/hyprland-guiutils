@@ -1,3 +1,5 @@
+#include "utils/EntryPoints.hpp"
+
 #include <hyprtoolkit/core/Backend.hpp>
 #include <hyprtoolkit/window/Window.hpp>
 #include <hyprtoolkit/element/Rectangle.hpp>
@@ -27,6 +29,8 @@ using namespace Hyprutils::Math;
 using namespace Hyprutils::String;
 using namespace Hyprutils::OS;
 using namespace Hyprtoolkit;
+
+namespace I18n = Run::I18n;
 
 #define SP CSharedPointer
 #define WP CWeakPointer
@@ -103,7 +107,7 @@ static bool tryRunApp() {
     return true;
 }
 
-int main(int argc, char** argv, char** envp) {
+int hyprlandRunMain(int argc, char** argv, char** envp) {
     for (int i = 1; i < argc; ++i) {
         std::string_view arg = argv[i];
 
